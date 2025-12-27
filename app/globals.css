@@ -470,6 +470,228 @@ nextjs-portal,
   display: inline-block;
 }
 
-.mysync-back-btn:hover {
-  transform: translateY(-2px);
+
+/* Profile Detail Page */
+.profile-detail-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+.profile-detail-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  padding: 40px;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.detail-avatar {
+  width: 120px;
+  height: 120px;
+  font-size: 40px;
+  margin-bottom: 24px;
+}
+
+.detail-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.detail-category {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 32px;
+}
+
+.detail-section {
+  width: 100%;
+  margin-bottom: 24px;
+  text-align: left;
+  /* User wanted "My Skillset :" then list. Left align looks better for lists usually, but centered card? Let's check user phrasing. */
+  /* "below that the Name... Featured under... My Skillset..." implies a flow. Center alignment is fine usually. */
+  text-align: center;
+}
+
+.detail-label {
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: #333;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.skill-tag {
+  background: #F3F4F6;
+  color: #333;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detail-links {
+  margin-bottom: 40px;
+  text-align: left;
+  width: 100%;
+  font-size: 15px;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  /* Or center? User text "You can find my..." is a sentence. */
+  align-items: center;
+  /* Center looks taller/cleaner in this card layout */
+}
+
+.detail-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.detail-link:hover {
+  text-decoration: underline;
+}
+
+.sync-button {
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 40px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+  display: inline-block;
+}
+
+
+/* Success Toast */
+.toast-success {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  /* Or center? User said "pop up". Usually top-center or top-right. Let's do Top Center for visibility. */
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2000;
+  animation: slideDown 0.5s ease-out;
+  border: 1px solid #e5e5e5;
+  min-width: 300px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translate(-50%, -20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.tick-circle {
+  width: 24px;
+  height: 24px;
+  background: #10B981;
+  /* Green */
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* My Sync Request List */
+.requests-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.request-item {
+  background: #F9FAFB;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eee;
+  text-align: left;
+}
+
+.request-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #111;
+}
+
+.request-info p {
+  font-size: 14px;
+  color: #666;
+}
+
+.status-badge {
+  background: #FEF3C7;
+  color: #D97706;
+  /* Amber/Orange for Pending */
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge.approved {
+  background: #D1FAE5;
+  color: #059669;
+  /* Green for Approved */
+}
+
+.view-contact-btn {
+  background: var(--primary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.view-contact-btn:hover {
+  background: var(--secondary-accent);
 }

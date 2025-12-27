@@ -2,12 +2,14 @@ import { getSections } from '../data';
 import Link from 'next/link';
 
 import Navbar from '../components/Navbar';
+import HomeToast from '../components/HomeToast';
 
 export default function Feed() {
     const sections = getSections();
 
     return (
         <main>
+            <HomeToast />
             <Navbar />
 
             <div className="container">
@@ -37,16 +39,18 @@ export default function Feed() {
 
                             <div className="horizontal-scroll no-scrollbar">
                                 {visibleProfiles.map((profile, pIdx) => (
-                                    <div key={pIdx} className="profile-card">
-                                        <div
-                                            className="avatar"
-                                            style={{ backgroundColor: profile.color }}
-                                        >
-                                            {profile.initials}
+                                    <Link key={pIdx} href={`/profile/${profile.id}`} style={{ textDecoration: 'none' }}>
+                                        <div className="profile-card">
+                                            <div
+                                                className="avatar"
+                                                style={{ backgroundColor: profile.color }}
+                                            >
+                                                {profile.initials}
+                                            </div>
+                                            <h3 className="profile-name">{profile.name}</h3>
+                                            <p className="profile-role">{profile.role}</p>
                                         </div>
-                                        <h3 className="profile-name">{profile.name}</h3>
-                                        <p className="profile-role">{profile.role}</p>
-                                    </div>
+                                    </Link>
                                 ))}
                             </div>
                         </div>

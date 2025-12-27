@@ -38,16 +38,18 @@ export default async function CategoryPage({ params }) {
 
                 <div className="profile-grid">
                     {category.profiles.map((profile, i) => (
-                        <div key={i} className="profile-card">
-                            <div
-                                className="avatar"
-                                style={{ backgroundColor: profile.color }}
-                            >
-                                {profile.initials}
+                        <Link key={i} href={`/profile/${profile.id}`} style={{ textDecoration: 'none' }}>
+                            <div className="profile-card">
+                                <div
+                                    className="avatar"
+                                    style={{ backgroundColor: profile.color }}
+                                >
+                                    {profile.initials}
+                                </div>
+                                <h3 className="profile-name">{profile.name}</h3>
+                                <p className="profile-role">{profile.role}</p>
                             </div>
-                            <h3 className="profile-name">{profile.name}</h3>
-                            <p className="profile-role">{profile.role}</p>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>

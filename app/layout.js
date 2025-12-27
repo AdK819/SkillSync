@@ -6,6 +6,8 @@ export const metadata = {
     description: 'Find the best developers for your project',
 }
 
+import SessionManager from './components/SessionManager';
+
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
@@ -17,7 +19,10 @@ export default function RootLayout({ children }) {
                 {/* Let's double check the screenshot. It's very clean. I'll stick with Outfit as it's modern and matches the vibe well. */}
                 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
             </head>
-            <body>{children}</body>
+            <body data-boot-time={new Date().getTime()}>
+                <SessionManager />
+                {children}
+            </body>
         </html>
     )
 }
